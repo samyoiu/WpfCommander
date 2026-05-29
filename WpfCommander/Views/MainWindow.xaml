@@ -1,0 +1,133 @@
+﻿<Window x:Class="WpfCommander.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WPF Commander"
+        Width="1200"
+        Height="700"
+        MinWidth="900"
+        MinHeight="500"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.InputBindings>
+        <KeyBinding Key="F5" Command="{Binding CopyCommand}" />
+        <KeyBinding Key="F6" Command="{Binding MoveCommand}" />
+        <KeyBinding Key="F7" Command="{Binding NewFolderCommand}" />
+        <KeyBinding Key="F8" Command="{Binding DeleteCommand}" />
+    </Window.InputBindings>
+
+    <Window.Resources>
+        <Style TargetType="Border" x:Key="PanelBorderStyle">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="Gray"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Margin" Value="6"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsActive}" Value="True">
+                    <Setter Property="BorderBrush" Value="DodgerBlue"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Style="{StaticResource PanelBorderStyle}"
+                    DataContext="{Binding LeftPanel}"
+                    Focusable="True"
+                    PreviewMouseDown="Panel_PreviewMouseDown"
+                    GotKeyboardFocus="Panel_GotKeyboardFocus">
+
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <ComboBox ItemsSource="{Binding Drives}"
+                                  SelectedItem="{Binding SelectedDrive, Mode=TwoWay}"
+                                  MinHeight="28"/>
+                        <TextBox Text="{Binding CurrentPath}"
+                                 IsReadOnly="True"
+                                 Margin="0,6,0,0"
+                                 MinHeight="28"/>
+                    </StackPanel>
+
+                    <DataGrid ItemsSource="{Binding Items}"
+                              SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column"
+                              SelectionMode="Single"
+                              MouseDoubleClick="DataGrid_MouseDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Имя" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="140"/>
+                            <DataGridTextColumn Header="Размер" Binding="{Binding SizeText}" Width="120"/>
+                            <DataGridTextColumn Header="Дата изменения" Binding="{Binding DateText}" Width="170"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="1"
+                    Style="{StaticResource PanelBorderStyle}"
+                    DataContext="{Binding RightPanel}"
+                    Focusable="True"
+                    PreviewMouseDown="Panel_PreviewMouseDown"
+                    GotKeyboardFocus="Panel_GotKeyboardFocus">
+
+                <DockPanel LastChildFill="True">
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                        <ComboBox ItemsSource="{Binding Drives}"
+                                  SelectedItem="{Binding SelectedDrive, Mode=TwoWay}"
+                                  MinHeight="28"/>
+                        <TextBox Text="{Binding CurrentPath}"
+                                 IsReadOnly="True"
+                                 Margin="0,6,0,0"
+                                 MinHeight="28"/>
+                    </StackPanel>
+
+                    <DataGrid ItemsSource="{Binding Items}"
+                              SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              HeadersVisibility="Column"
+                              SelectionMode="Single"
+                              MouseDoubleClick="DataGrid_MouseDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Имя" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="140"/>
+                            <DataGridTextColumn Header="Размер" Binding="{Binding SizeText}" Width="120"/>
+                            <DataGridTextColumn Header="Дата изменения" Binding="{Binding DateText}" Width="170"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="1"
+                Margin="6,10,6,0"
+                Padding="8"
+                BorderBrush="LightGray"
+                BorderThickness="1"
+                CornerRadius="4">
+            <WrapPanel HorizontalAlignment="Center">
+                <Button Content="F5 — Копирование" Command="{Binding CopyCommand}" MinWidth="150" Margin="5"/>
+                <Button Content="F6 — Перемещение" Command="{Binding MoveCommand}" MinWidth="150" Margin="5"/>
+                <Button Content="F7 — Новая папка" Command="{Binding NewFolderCommand}" MinWidth="150" Margin="5"/>
+                <Button Content="F8 — Удаление" Command="{Binding DeleteCommand}" MinWidth="150" Margin="5"/>
+            </WrapPanel>
+        </Border>
+    </Grid>
+</Window>
